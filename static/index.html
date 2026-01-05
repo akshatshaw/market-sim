@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Market Simulator</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Live Market Simulator</h1>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Price</div>
+          <div class="stat-value" id="price">$100.00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Bid</div>
+          <div class="stat-value price-up" id="bid">$99.99</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ask</div>
+          <div class="stat-value price-down" id="ask">$100.01</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Spread</div>
+          <div class="stat-value" id="spread">$0.02</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Trades</div>
+          <div class="stat-value" id="trades">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="chart-section">
+        <div id="chart"></div>
+      </div>
+      <div class="sidebar">
+        <div class="panel">
+          <div class="panel-header">Order Book</div>
+          <div class="panel-content">
+            <div class="orderbook">
+              <div class="ob-asks" id="asks"></div>
+              <div class="ob-spread" id="ob-spread">Spread: $0.02 (0.02%)</div>
+              <div class="ob-bids" id="bids"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">Recent Trades</div>
+          <div class="panel-content" id="recent-trades"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcuts-hint">
+      <kbd>R</kbd> Reset zoom &nbsp; <kbd>+</kbd> Zoom in &nbsp;
+      <kbd>-</kbd> Zoom out
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
