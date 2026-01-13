@@ -234,6 +234,7 @@ body {
     padding: 6px 10px;
     font-size: 10px;
     color: #8b949e;
+    z-index: 10000;
 }
 
 .shortcuts-hint kbd {

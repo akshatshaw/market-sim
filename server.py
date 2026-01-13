@@ -2,6 +2,7 @@ import asyncio
 import json
 import threading
 import time
+import pandas as pd
 from pathlib import Path
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
@@ -35,12 +36,22 @@ app = FastAPI(lifespan=lifespan)
 STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+df = pd.DataFrame(columns=["Timestamp", "Price", "Bid",
+                           "Ask", "Spread", "Spread_Pct",
+                           "Total_Trades", "Open", "High", "Low", 
+                           "Close", "Volume"])
+
 async def broadcast_market_data():
     """Broadcast market data to all connected clients"""
     while True:
         if connected_clients:
             data = get_market_data()
             message = json.dumps(data)
+            df.loc[len(df)] = [int(time.time() * 1000), data['price'], data['bid'], data['ask'],
+                               data['spread'], data['spread_pct'], data['total_trades'], 
+                               data['candles'][-1]['open'], data['candles'][-1]['high'], data['candles'][-1]['low'], 
+                               data['candles'][-1]['close'], data['candles'][-1]['volume']]
+            df.to_csv("data.csv", index=False)
             disconnected = []
             for client in connected_clients:
                 try:
@@ -49,12 +60,12 @@ async def broadcast_market_data():
                     disconnected.append(client)
             for client in disconnected:
                 connected_clients.remove(client)
-        await asyncio.sleep(0.001)  # 10 updates per second
+        await asyncio.sleep(0.001)  # 10 updates per second        
 
 def get_market_data():
     """Get current market data for broadcast"""
     stats = market.get_market_stats()
-    candles = market.get_candles()[:]  # Last 100 candles
+    candles = market.get_candles()[:]   
     trades = market.get_recent_trades(20)
     
     return {
